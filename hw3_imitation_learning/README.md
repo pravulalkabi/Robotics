@@ -36,7 +36,6 @@ Since we touch many components of a normal imitation learning stack (most of thi
    | `state_gripper` | 1 | Current gripper (Jaw) opening angle. |
    | `state_cube` | 7 | Cube free-joint state: position (3) + orientation quaternion wxyz (4). |
    | `state_obstacle` | 3 | Obstacle body position (x, y, z). Zero vector when no obstacle is present. |
-   | `goal_pos` | 3 | Bin centre position (x, y, z). Useful when the bin position is randomised as done in exercise 3. |
 
    **Multicube-only keys** (available when recording with `--multicube`):
 
@@ -46,6 +45,7 @@ Since we touch many components of a normal imitation learning stack (most of thi
    | `original_pos_cube_green` | 7 | Green cube state: position (3) + quaternion wxyz (4). |
    | `original_pos_cube_blue` | 7 | Blue cube state: position (3) + quaternion wxyz (4). |
    | `state_goal` | 3 | One-hot encoding of the target cube colour \[red, green, blue\]. |
+   | `goal_pos` | 3 | Bin centre position (x, y, z). Useful when the bin position is randomised. |
 
 3. Actions: We compute actions as deltas between states such that a_t = s_t+1 - s_t. We implemented full end effector control, xyz-only end effector control and joint angle control for you. For more detailed information you can have a look at `compute_actions.py`.
 
@@ -85,6 +85,19 @@ To train a policy you have to finish these TODOs:
 ```bash
 python scripts/train.py ... --state-keys state_ee_xyz state_gripper "state_cube[:5]" --action-keys action_ee_xyz action_gripper --policy obstacle
 ```
+
+**Note on `build_policy` (important for evaluation):** The evaluation harness (`student_eval/run_eval.py`) rebuilds your policy from the checkpoint via `build_policy` (see `load_policy` in `hw3/eval_utils.py`). It calls your `build_policy` with exactly these keyword arguments:
+```python
+build_policy(
+    policy_type,
+    state_dim=state_dim,
+    action_dim=action_dim,
+    chunk_size=chunk_size,
+    d_model=d_model,  # read from your checkpoint (default 128 if not saved)
+    depth=depth,      # read from your checkpoint (default 2 if not saved)
+)
+```
+If your `build_policy` signature does not match this call, the evaluation will fail with a `TypeError`. Keep your signature compatible with these keyword arguments (any additional arguments you introduce need sensible defaults), and make sure the architecture hyperparameters you save in your checkpoint (e.g. `d_model`, `depth`, `chunk_size`) are the ones you trained with.
 
 #### Policy performance test
 Run the `eval.py` script pointing the `--checkpoint` flag at your trained checkpoint. You can visually inspect the output of the policy and also run in `--headless` mode to see the total success rate across rollouts (much faster than rendering). You may also increase the number of episodes that you test on with `--num-episodes` (the final grading uses 100). 
@@ -209,5 +222,11 @@ For ex1 and ex2 we grade you from 0-100 points depending on your policy's perfor
   <45%  ->   0 pts
 For ex3 a total of 200 points can be reached. We give 100 points for the success rate of the policy, where 1% SR equals 1 point. Additionally, we want you to submit a short video as outlined under **video submission**. It's not required to reach 100% success rate on exercise 3. You won't have to achieve 400/400 points to get a 6 on this homework.
 
+
+## Troubleshooting
+
+- **WSL:** Set up your environment and keep the repository inside the WSL home directory (e.g. `~/ethz-course-2026`), not on a Windows mount such as `/mnt/c/...`. Virtual environments, package installs and the MuJoCo viewer can fail or behave unreliably on Windows-mounted paths (symlink support, file permissions and I/O performance differ between the two file systems).
+- **Python version:** If package installation fails (e.g. no wheel available for your interpreter), create the environment with a pinned Python 3.12: `uv venv --python 3.12`.
+- **Evaluation fails with a `TypeError` in `build_policy`:** Your `build_policy` signature does not match the call from the eval harness — see the note under **Policy training** above.
 
 ---
