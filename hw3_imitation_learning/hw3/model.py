@@ -73,6 +73,29 @@ def build_policy(
     action_dim: int,
     # TODO,
 ) -> BasePolicy:
+    """Build a policy from hyperparameters.
+
+    NOTE (eval compatibility): the evaluation harness reconstructs your
+    policy from the checkpoint by calling this function with exactly these
+    keyword arguments (see ``load_policy`` in ``hw3/eval_utils.py``, which
+    is used by ``student_eval/run_eval.py``)::
+
+        build_policy(
+            policy_type,
+            state_dim=state_dim,
+            action_dim=action_dim,
+            chunk_size=chunk_size,
+            d_model=d_model,   # read from your checkpoint (default 128)
+            depth=depth,       # read from your checkpoint (default 2)
+        )
+
+    Make sure your implementation accepts (at least) these keyword
+    arguments — give any additional arguments you introduce sensible
+    defaults so that the eval-harness call above keeps working. Also save
+    the hyperparameters you chose (e.g. ``d_model``, ``depth``,
+    ``chunk_size``) in your checkpoint so the eval can rebuild the exact
+    model you trained.
+    """
     if policy_type == "obstacle":
         return ObstaclePolicy(
             action_dim=action_dim,

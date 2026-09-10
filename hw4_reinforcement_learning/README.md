@@ -6,7 +6,7 @@
 
 ### Installation
 
-Use one clean virtual environment for all exercises. The setup was tested on Linux distributions and Windows with Python 3.12. You can also use the Linux computers in CAB H 56 / CAB H 57.
+Use one clean virtual environment for all exercises. The setup was tested on Linux distributions and Windows with Python 3.12. You may use any package manager; we demonstrate the setup with `uv` (https://github.com/astral-sh/uv) to keep the workflow consistent with the other homeworks. You can also use the Linux computers in CAB H 56 / CAB H 57.
 
 ### 1) Create and activate a virtual environment
 
@@ -15,22 +15,26 @@ From the repository root:
 **Linux / macOS**
 ```bash
 cd hw4_reinforcement_learning
-python3.12 -m venv .venv
+uv venv --python 3.12
 source .venv/bin/activate
 ```
 
 **Windows (PowerShell)**
 ```powershell
 cd hw4_reinforcement_learning
-python -m venv .venv
+uv venv --python 3.12
 .\.venv\Scripts\Activate.ps1
 ```
+
+(If you prefer plain venv, create the environment with the Python version pinned instead: `python3.12 -m venv .venv` on Linux/macOS or `py -3.12 -m venv .venv` on Windows, then activate it as shown above.)
 
 ### 2) Install dependencies
 
 ```bash
-pip install -r requirements.txt
+uv pip install -r requirements.txt
 ```
+
+(With a plain-venv setup, use `pip install -r requirements.txt` instead.)
 
 ### 3) Run smoke tests
 **Smoke test A (ex1/ex2 stack: GridWorld + CartPole)**

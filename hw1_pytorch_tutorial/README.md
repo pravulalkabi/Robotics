@@ -36,7 +36,7 @@ or device make sure to use it for your returned tensors.
 
 Start with **Exercise 1** here:
 
-- `src/ex1_tensor_basics/ex1.ipynb`
+- `src/ex1.ipynb`
 
 Open the notebook, read the short explanations, and **fill in all `TODO`s** in the provided functions.  
 Please **do not change function names or signatures**, since the autograder imports these functions directly.
@@ -45,7 +45,7 @@ Please **do not change function names or signatures**, since the autograder impo
 
 Continue on with **Exercise 2** here:
 
-- `src/ex2_pytorch_core/ex2.ipynb`
+- `src/ex2.ipynb`
 
 Again: Open the notebook, read the short explanations, and **fill in all `TODO`s** in the provided functions.
 Please **do not change function names or signatures**, since the autograder imports these functions directly.
@@ -54,7 +54,7 @@ Please **do not change function names or signatures**, since the autograder impo
 
 Then complete **Exercise 3** here:
 
-- `src/ex3_neural_networks/ex3.ipynb`
+- `src/ex3.ipynb`
 
 Again: Open the notebook, read the short explanations, and **fill in all `TODO`s** in the provided functions.
 Please **do not change function names or signatures**, since the autograder imports these functions directly.
@@ -65,7 +65,7 @@ Please **do not change function names or signatures**, since the autograder impo
 
 Finally complete **Exercise 4** here:
 
-- `src/ex4_glu/ex4.ipynb`
+- `src/ex4.ipynb`
 
 For this exercise you will need to read the GLU paper that we provide in the exercise description in the notebook and we encourage you to have a look at the ViT paper that we also provide in that description.
 Then **fill in all `TODO`s** in the provided functions to complete this exercise.
